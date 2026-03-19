@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="{{ 'en' if session.get('language') == 'en' else 'ar' }}" 
+      dir="{{ 'ltr' if session.get('language') == 'en' else 'rtl' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>
+        {{ 'Dashboard - Inventory System' if session.get('language') == 'en' else 'لوحة التحكم - نظام المخزن' }}
+    </title>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="language-bar">
+            <span>{{ 'Language:' if session.get('language') == 'en' else 'اللغة:' }}</span>
+            <a href="{{ url_for('set_language', lang='ar') }}" class="lang-link">العربية</a>
+            <a href="{{ url_for('set_language', lang='en') }}" class="lang-link">English</a>
+        </div>
+
+        <div class="header">
+            <h1>
+                {{ 'Available Products List' if session.get('language') == 'en' else 'قائمة المنتجات المتوفرة' }}
+            </h1>
+            <div class="actions">
+                <a href="{{ url_for('add_product') }}" class="add-btn">
+                    {{ '+ Add New Product' if session.get('language') == 'en' else '+ إضافة منتج جديد' }}
+                </a>
+                <a href="{{ url_for('login') }}" class="logout-btn">
+                    {{ 'Logout' if session.get('language') == 'en' else 'تسجيل الخروج' }}
+                </a>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>{{ 'ID' if session.get('language') == 'en' else 'المعرف' }}</th>
+                    <th>{{ 'Product Name' if session.get('language') == 'en' else 'اسم المنتج' }}</th>
+                    <th>{{ 'Price' if session.get('language') == 'en' else 'السعر' }}</th>
+                    <th>{{ 'Quantity' if session.get('language') == 'en' else 'الكمية' }}</th>
+                    <th>{{ 'Actions' if session.get('language') == 'en' else 'العمليات' }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product[0] }}</td> <td>{{ product[1] }}</td> <td>{{ product[2] }} $</td> <td>{{ product[3] }}</td> <td>
+                        <div style="display: flex; gap: 8px; justify-content: center;">
+                            <a href="{{ url_for('edit_product', product_id=product[0]) }}" class="edit-btn">
+                                {{ 'Edit' if session.get('language') == 'en' else 'تعديل' }}
+                            </a>
+
+                            <a href="{{ url_for('delete_product', product_id=product[0]) }}" 
+                               class="delete-btn" 
+                               onclick="return confirm('{{ 'Are you sure you want to delete this item?' if session.get('language') == 'en' else 'هل أنت متأكد من رغبتك في حذف هذا المنتج؟' }}')">
+                                {{ 'Remove' if session.get('language') == 'en' else 'حذف' }}
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="padding: 30px; color: #888;">
+                        {{ 'No products found. Start by adding your first product!' if session.get('language') == 'en' else 'لا توجد منتجات حالياً، ابدأ بإضافة أول منتج!' }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

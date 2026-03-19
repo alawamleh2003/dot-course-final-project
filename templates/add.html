@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ 'en' if session.get('language') == 'en' else 'ar' }}" 
+      dir="{{ 'ltr' if session.get('language') == 'en' else 'rtl' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>
+        {{ 'Add New Product' if session.get('language') == 'en' else 'إضافة منتج جديد' }}
+    </title>
+</head>
+<body>
+    <div class="login-card"> 
+        <div class="language-bar">
+            <a href="{{ url_for('set_language', lang='ar') }}" class="lang-link">العربية</a>
+            <a href="{{ url_for('set_language', lang='en') }}" class="lang-link">English</a>
+        </div>
+
+        <h2>
+            {{ 'Product Information' if session.get('language') == 'en' else 'معلومات المنتج' }}
+        </h2>
+
+        <form action="/store_product" method="POST">
+            <div class="input-group">
+                <label>{{ 'Product Name:' if session.get('language') == 'en' else 'اسم المنتج:' }}</label>
+                <input type="text" name="name" 
+                       placeholder="{{ 'Enter product name' if session.get('language') == 'en' else 'أدخل اسم المنتج' }}" 
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>{{ 'Price:' if session.get('language') == 'en' else 'السعر:' }}</label>
+                <input type="number" step="0.01" name="price" 
+                       placeholder="0.00" required>
+            </div>
+
+            <div class="input-group">
+                <label>{{ 'Quantity:' if session.get('language') == 'en' else 'الكمية:' }}</label>
+                <input type="number" name="quantity" 
+                       placeholder="0" required>
+            </div>
+
+            <button type="submit" class="save-btn">
+                {{ 'Save Product' if session.get('language') == 'en' else 'حفظ المنتج في المخزن' }}
+            </button>
+        </form>
+
+        <hr>
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            {{ 'Cancel and Back' if session.get('language') == 'en' else 'إلغاء والعودة للوحة التحكم' }}
+        </a>
+    </div>
+</body>
+</html>

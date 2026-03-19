@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ 'en' if session.get('language') == 'en' else 'ar' }}" 
+      dir="{{ 'ltr' if session.get('language') == 'en' else 'rtl' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>
+        {{ 'Login - Inventory System' if session.get('language') == 'en' else 'تسجيل الدخول - نظام المخزن' }}
+    </title>
+</head>
+<body>
+    <div class="login-card">
+        <div class="language-bar">
+            <a href="{{ url_for('set_language', lang='ar') }}" class="lang-link">العربية</a>
+            <a href="{{ url_for('set_language', lang='en') }}" class="lang-link">English</a>
+        </div>
+
+        <h2>
+            {{ 'Inventory Management' if session.get('language') == 'en' else 'نظام إدارة المخزن' }}
+        </h2>
+        
+        {% if error %}
+            <p class="error-msg">
+                {{ 'Invalid username or password' if session.get('language') == 'en' else 'خطأ في اسم المستخدم أو كلمة المرور' }}
+            </p>
+        {% endif %}
+
+        <form action="/login_validation" method="POST">
+            <div class="input-group">
+                <input type="text" name="username" 
+                       placeholder="{{ 'Username' if session.get('language') == 'en' else 'اسم المستخدم' }}" 
+                       required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" name="password" 
+                       placeholder="{{ 'Password' if session.get('language') == 'en' else 'كلمة المرور' }}" 
+                       required>
+            </div>
+            
+            <button type="submit">
+                {{ 'Login' if session.get('language') == 'en' else 'دخول للنظام' }}
+            </button>
+        </form>
+    </div>
+</body>
+</html>
